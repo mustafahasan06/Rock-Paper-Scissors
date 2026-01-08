@@ -3,9 +3,14 @@ let humanScore =0,computerScore=0;
 const humanChoice='';
 const computerChoice='';
 
-let rockBtn = document.querySelector('rock');
-let paperBtn = document.querySelector('paper');
-let scissorsBtn = document.querySelector('scissors');
+let playBtn = document.querySelector('button');
+let score = document.querySelector('#score');
+let result = document.querySelector('#result')
+// let paperBtn = document.querySelector('');
+// let scissorsBtn = document.querySelector('');
+
+
+
 function getComputerChoice(){
     let rand = Math.random();
     switch (true) {
@@ -17,13 +22,27 @@ function getComputerChoice(){
         return scissors;
     }
 }
+
 function getHumanChoice(){
-    let choice = prompt("what's your choice","");
-    
-    return choice.toLowerCase();
+   document.addEventListener('click', (event) => {
+    let target = event.target;
+    switch (target.id) {
+        case 'rock':
+            humanChoice='rock';
+            break;
+        case 'paper':
+            humanChoice='paper';
+            break;
+        case 'scissors':
+            humanChoice='scissors';
+            break;
+        default:
+            humanChoice='';
+            break;
+    }
+});
+return humanChoice;
 }
-
-
 
 function playRound(humanChoice, computerChoice){
      humanChoice= getHumanChoice();
@@ -33,24 +52,24 @@ function playRound(humanChoice, computerChoice){
         case (humanChoice === 'paper' && computerChoice === 'scissors'):
             {  
                 computerScore++;
-                return console.log("You Lose ! paper gets cut by scissors");
+                return score.textContent=`You Lose ! paper gets cut by scissors your score : ${humanScore} , C: ${computerScore}`;
             }
         case (humanChoice === 'scissors' && computerChoice === 'rock'):
             {
                 computerScore++;
-                return console.log("You Lose ! scissors gets rocked by rock");
+                return score.textContent=`You Lose ! scissors gets rocked by rock your score : ${humanScore} , C: ${computerScore}`;
             }
         case (humanChoice === 'rock' && computerChoice=== 'paper'):
             {
                 computerScore++;
-                return console.log("You Lose ! rock gets eaten by paper");
+                return score.textContent=`You Lose ! rock gets eaten by paper your score : ${humanScore} , C: ${computerScore}`;
             }
         case (humanChoice === computerChoice):{
-                         return console.log("Tie");
+                 return score.textContent=`Tie your score : ${humanScore} , C: ${computerScore}`;
             } 
             default:{
             humanScore++;
-            return console.log(`You win ! ${humanChoice} beats ${computerChoice}`);
+            return score.textContent= `You win ! ${humanChoice} beats ${computerChoice}`;
     }
 }
 }
