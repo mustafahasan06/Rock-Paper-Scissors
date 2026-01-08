@@ -1,7 +1,11 @@
 let rock ='rock ',paper = 'paper',scissors= 'scissors';
 let humanScore =0,computerScore=0;
+const humanChoice='';
+const computerChoice='';
 
-
+let rockBtn = document.querySelector('rock');
+let paperBtn = document.querySelector('paper');
+let scissorsBtn = document.querySelector('scissors');
 function getComputerChoice(){
     let rand = Math.random();
     switch (true) {
@@ -13,18 +17,13 @@ function getComputerChoice(){
         return scissors;
     }
 }
-/*for (let index = 0; index < 10; index++) {
-    console.log(getComputerChoice(rock,paper,scissors));    
-}
-    */
 function getHumanChoice(){
     let choice = prompt("what's your choice","");
     
     return choice.toLowerCase();
 }
 
-const humanChoice='';
-const computerChoice='';
+
 
 function playRound(humanChoice, computerChoice){
      humanChoice= getHumanChoice();
@@ -55,10 +54,11 @@ function playRound(humanChoice, computerChoice){
     }
 }
 }
-function playGame(){
-    for (let i = 0; i < 5; i++) {
-     playRound(humanChoice, computerChoice);
-     console.log(`human score is ${humanScore} and computer score is ${computerScore}`);
-    }
-}
-console.log(playGame());
+
+// function playGame(){
+//     for (let i = 0; i < 5; i++) {
+//      playRound(humanChoice, computerChoice);
+//      console.log(`human score is ${humanScore} and computer score is ${computerScore}`);
+//     }
+// }
+// console.log(playGame());
