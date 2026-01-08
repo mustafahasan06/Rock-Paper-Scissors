@@ -1,15 +1,11 @@
 let rock ='rock ',paper = 'paper',scissors= 'scissors';
 let humanScore =0,computerScore=0;
-const humanChoice='';
-const computerChoice='';
+let humanChoice='';
+let computerChoice='';
 
-let playBtn = document.querySelector('button');
+let container = document.querySelector('#container');
 let score = document.querySelector('#score');
-let result = document.querySelector('#result')
-// let paperBtn = document.querySelector('');
-// let scissorsBtn = document.querySelector('');
-
-
+let result = document.querySelector('#result');
 
 function getComputerChoice(){
     let rand = Math.random();
@@ -22,62 +18,67 @@ function getComputerChoice(){
         return scissors;
     }
 }
-
-function getHumanChoice(){
-   document.addEventListener('click', (event) => {
+  container.addEventListener('click', (event) => {
     let target = event.target;
+    if (target.tagName !== 'BUTTON') return;
     switch (target.id) {
         case 'rock':
             humanChoice='rock';
+            console.log(humanChoice);
+            playRound(humanChoice,getComputerChoice());
             break;
         case 'paper':
             humanChoice='paper';
+            playRound(humanChoice,getComputerChoice());
             break;
         case 'scissors':
             humanChoice='scissors';
+            playRound(humanChoice,getComputerChoice());
             break;
         default:
             humanChoice='';
+            playRound(humanChoice,getComputerChoice());
             break;
     }
 });
-return humanChoice;
-}
 
 function playRound(humanChoice, computerChoice){
-     humanChoice= getHumanChoice();
-     computerChoice=getComputerChoice();
-     
+    if(humanScore === 5 || computerScore=== 5) return;
     switch (true) {
         case (humanChoice === 'paper' && computerChoice === 'scissors'):
             {  
                 computerScore++;
-                return score.textContent=`You Lose ! paper gets cut by scissors your score : ${humanScore} , C: ${computerScore}`;
+                score.textContent=`You Lose ! paper gets cut by scissors --- your score : ${humanScore} , C: ${computerScore}`;
             }
+            break;
         case (humanChoice === 'scissors' && computerChoice === 'rock'):
             {
                 computerScore++;
-                return score.textContent=`You Lose ! scissors gets rocked by rock your score : ${humanScore} , C: ${computerScore}`;
+                score.textContent=`You Lose ! scissors gets rocked by rock --- your score : ${humanScore} , C: ${computerScore}`;
             }
+            break;
         case (humanChoice === 'rock' && computerChoice=== 'paper'):
             {
                 computerScore++;
-                return score.textContent=`You Lose ! rock gets eaten by paper your score : ${humanScore} , C: ${computerScore}`;
+              score.textContent=`You Lose ! rock gets eaten by paper --- your score : ${humanScore} , C: ${computerScore}`;
             }
+            break;
         case (humanChoice === computerChoice):{
-                 return score.textContent=`Tie your score : ${humanScore} , C: ${computerScore}`;
+                 score.textContent=`Tie your score : ${humanScore} , C: ${computerScore}`;
             } 
+            break;
             default:{
             humanScore++;
-            return score.textContent= `You win ! ${humanChoice} beats ${computerChoice}`;
+         score.textContent= `You win ! ${humanChoice} beats ${computerChoice} --- your score : ${humanScore} , C: ${computerScore}`;
+         if(gameEnds(humanScore,computerScore)) gameEnds();
     }
+    break;
 }
 }
-
-// function playGame(){
-//     for (let i = 0; i < 5; i++) {
-//      playRound(humanChoice, computerChoice);
-//      console.log(`human score is ${humanScore} and computer score is ${computerScore}`);
-//     }
-// }
-// console.log(playGame());
+function gameEnds(humanScore,computerScore){
+    if(humanScore === 5 || computerScore === 5){
+        result.textContent=`Game Ends! results = Human: ${humanScore} --- C: ${computerScore}`;
+        return true;
+    }
+    else return false;
+}
