@@ -1,4 +1,4 @@
-let rock ='rock ',paper = 'paper',scissors= 'scissors';
+let rock ='rock',paper = 'paper',scissors= 'scissors';
 let humanScore =0,computerScore=0;
 let humanChoice='';
 let computerChoice='';
